@@ -125,3 +125,16 @@ def test_generate_containerfiles_keeps_upgrade_for_unpinned_plugins(
 
     containerfile = (tmp_path / IMAGES_FOLDER_NAME / "Dockerfile.bot").read_text()
     assert "RUN ape plugins install -U ." in containerfile
+
+
+def test_parse_hexbytes_dict_roundtrip():
+    from ape.types import HexBytes
+    from silverback.utils import clean_hexbytes_dict, parse_hexbytes_dict
+
+    original = {
+        "scalar": HexBytes("0x1234"),
+        "items": [HexBytes("0xabcd"), "plain", 42],
+        "nested": {"inner": HexBytes("0x5678"), "label": "ok"},
+    }
+    cleaned = clean_hexbytes_dict(original)
+    assert parse_hexbytes_dict(cleaned) == original
