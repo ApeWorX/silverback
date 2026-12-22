@@ -91,8 +91,7 @@ def parse_hexbytes_dict(data: dict, recurse_count: int = 0) -> dict:
 
         elif isinstance(value, list):
             fixed_data[name] = [
-                HexBytes(v) if isinstance(v, str) and v.startswith("0x") else v
-                for v in value
+                HexBytes(v) if isinstance(v, str) and v.startswith("0x") else v for v in value
             ]
 
         elif isinstance(value, dict):
