@@ -129,6 +129,7 @@ def test_generate_containerfiles_keeps_upgrade_for_unpinned_plugins(
 
 def test_parse_hexbytes_dict_roundtrip():
     from ape.types import HexBytes
+
     from silverback.utils import clean_hexbytes_dict, parse_hexbytes_dict
 
     original = {
