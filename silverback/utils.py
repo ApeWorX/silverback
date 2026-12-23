@@ -91,15 +91,14 @@ def parse_hexbytes_dict(data: dict, recurse_count: int = 0) -> dict:
 
         elif isinstance(value, list):
             fixed_data[name] = [
-                HexBytes(v) if isinstance(value, str) and value.startswith("0x") else v
-                for v in value
+                HexBytes(v) if isinstance(v, str) and v.startswith("0x") else v for v in value
             ]
 
         elif isinstance(value, dict):
             if recurse_count > 3:
                 raise RecursionError("object is too deep")
 
-            parse_hexbytes_dict(value, recurse_count + 1)
+            fixed_data[name] = parse_hexbytes_dict(value, recurse_count + 1)
 
         else:
             fixed_data[name] = value
