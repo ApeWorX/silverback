@@ -60,7 +60,9 @@ class Settings(BaseSettings, ManagerAccessMixin):
     def rendered_config(self) -> list[str]:
         """Return k=v mapping of all config settings for logging display, after sensitive info"""
         return [
-            f'{key}="{val}"' for key, val in self.model_dump().items() if val and "KWARGS" not in key
+            f'{key}="{val}"'
+            for key, val in self.model_dump().items()
+            if val and "KWARGS" not in key
         ]
 
     def get_middlewares(self) -> list[TaskiqMiddleware]:
