@@ -54,8 +54,9 @@ class Settings:
     def get_cluster_client(self):
         return self._cluster
 
-    def model_dump(self):
-        return {}
+    @property
+    def rendered_config(self):
+        return []
 
 
 @pytest.fixture
