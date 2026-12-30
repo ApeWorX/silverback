@@ -137,9 +137,7 @@ class SilverbackBot(ManagerAccessMixin):
             ecosystem=self.provider.network.ecosystem.name,
         )
 
-        settings_str = "\n  ".join(
-            f'{key}="{val}"' for key, val in settings.model_dump().items() if val
-        )
+        settings_str = "\n  ".join(settings.rendered_config)
         logger.info(f"Loading Silverback Bot with settings:\n  {settings_str}")
 
         self.broker = settings.get_broker()

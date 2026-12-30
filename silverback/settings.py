@@ -3,6 +3,7 @@ from typing import TYPE_CHECKING, Any
 from ape.api import AccountAPI, ProviderContextManager
 from ape.utils import ManagerAccessMixin
 from ape_accounts import KeyfileAccount
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from taskiq import (
     AsyncBroker,
@@ -51,9 +52,16 @@ class Settings(BaseSettings, ManagerAccessMixin):
 
     # Used for cluster access
     CLUSTER_URI: str | None = None
-    CLUSTER_API_KEY: str | None = None
+    CLUSTER_API_KEY: SecretStr | None = None
 
     model_config = SettingsConfigDict(env_prefix="SILVERBACK_", case_sensitive=True)
+
+    @property
+    def rendered_config(self) -> list[str]:
+        """Return k=v mapping of all config settings for logging display, after sensitive info"""
+        return [
+            f'{key}="{val}"' for key, val in self.model_dump().items() if val and "KWARGS" not in key
+        ]
 
     def get_middlewares(self) -> list[TaskiqMiddleware]:
         middlewares: list[TaskiqMiddleware] = [
@@ -131,7 +139,7 @@ class Settings(BaseSettings, ManagerAccessMixin):
         if self.CLUSTER_URI and self.CLUSTER_API_KEY:
             return ClusterClient(
                 base_url=self.CLUSTER_URI,
-                headers={"X-API-Key": self.CLUSTER_API_KEY},
+                headers={"X-API-Key": self.CLUSTER_API_KEY.get_secret_value()},
             )
 
         return None
